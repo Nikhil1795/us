@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        repo: [behrcanada, behrmexico]
+        repo: [behrcanada, behrmexico, behrcanadafrench]
     steps:
       - name: Checkout parent (us)
         uses: actions/checkout@v4

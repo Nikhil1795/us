@@ -1,5 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import { SITES, loadTranslateWidget } from '../../scripts/translate.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -49,6 +50,36 @@ function openOnKeydown(e) {
 
 function focusNavSection() {
   document.activeElement.addEventListener('keydown', openOnKeydown);
+}
+
+/**
+ * Builds the market/language switcher shown in the nav tools area.
+ * Links to sibling sites (skips the current one) plus, where configured,
+ * the Google Translate widget container (e.g. behrmexico's EN/ES toggle).
+ * @returns {Element} The switcher container
+ */
+function buildLanguageSwitcher() {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'nav-language-switcher';
+
+  const currentHost = window.location.hostname;
+  const list = document.createElement('ul');
+  SITES.filter((site) => site.host !== currentHost).forEach((site) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `https://${site.host}/`;
+    a.textContent = site.label;
+    li.append(a);
+    list.append(li);
+  });
+  wrapper.append(list);
+
+  const translateContainer = document.createElement('div');
+  translateContainer.id = 'google-translate-element';
+  wrapper.append(translateContainer);
+  loadTranslateWidget();
+
+  return wrapper;
 }
 
 /**
@@ -145,6 +176,15 @@ export default async function decorate(block) {
       });
     });
   }
+
+  // language/market switcher — create the tools section if the authored nav has none
+  let navTools = nav.querySelector('.nav-tools');
+  if (!navTools) {
+    navTools = document.createElement('div');
+    navTools.className = 'nav-tools';
+    nav.append(navTools);
+  }
+  navTools.append(buildLanguageSwitcher());
 
   // hamburger for mobile
   const hamburger = document.createElement('div');

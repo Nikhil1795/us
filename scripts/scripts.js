@@ -12,6 +12,7 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
+import { applyLocale } from './translate.js';
 
 /**
  * Builds hero block and prepends to main in a new section.
@@ -94,7 +95,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  applyLocale();
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
