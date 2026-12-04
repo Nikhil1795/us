@@ -1,6 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
-import { SITES, loadTranslateWidget } from '../../scripts/translate.js';
+import { SITES } from '../../scripts/translate.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -54,8 +54,7 @@ function focusNavSection() {
 
 /**
  * Builds the market/language switcher shown in the nav tools area.
- * Links to sibling sites (skips the current one) plus, where configured,
- * the Google Translate widget container (e.g. behrmexico's EN/ES toggle).
+ * Links to sibling sites, skipping the current one.
  * @returns {Element} The switcher container
  */
 function buildLanguageSwitcher() {
@@ -73,11 +72,6 @@ function buildLanguageSwitcher() {
     list.append(li);
   });
   wrapper.append(list);
-
-  const translateContainer = document.createElement('div');
-  translateContainer.id = 'google-translate-element';
-  wrapper.append(translateContainer);
-  loadTranslateWidget();
 
   return wrapper;
 }
