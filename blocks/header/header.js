@@ -54,19 +54,20 @@ function focusNavSection() {
 
 /**
  * Builds the market/language switcher shown in the nav tools area.
- * Links to sibling sites, skipping the current one.
+ * Links to sibling locale paths on this same site, skipping the current one.
  * @returns {Element} The switcher container
  */
 function buildLanguageSwitcher() {
   const wrapper = document.createElement('div');
   wrapper.className = 'nav-language-switcher';
 
-  const currentHost = window.location.hostname;
+  const [currentLocale] = window.location.pathname.split('/').filter(Boolean);
+  const currentPath = currentLocale ? `/${currentLocale}/` : '/';
   const list = document.createElement('ul');
-  SITES.filter((site) => site.host !== currentHost).forEach((site) => {
+  SITES.filter((site) => site.path !== currentPath).forEach((site) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = `https://${site.host}/`;
+    a.href = site.path;
     a.textContent = site.label;
     li.append(a);
     list.append(li);
